@@ -56,7 +56,7 @@ go mod tidy
 wails3 dev -config ./build/config.yml -port 9245
 ```
 
-Wails generates JavaScript bindings from the Go service during startup. The frontend imports the generated `ERPService` namespace from `frontend/bindings/myerp/internal/erp/index.js`. Do not manually edit generated bindings. The binding path follows the Go module name (`myerp`) and package folder.
+Wails generates TypeScript bindings from the Go service during startup. The frontend imports the generated `ERPService` namespace from `frontend/bindings/myerp/internal/erp/index.ts`. Do not manually edit generated bindings. The binding path follows the Go module name (`myerp`) and package folder.
 
 ## Production build
 
@@ -83,7 +83,7 @@ Payroll is excluded by design.
 ## Wails binding / sign-in troubleshooting
 
 The frontend imports the generated service module directly from
-`frontend/bindings/myerp/internal/erp/erpservice.js`. The sign-in handler first uses the
+`frontend/bindings/myerp/internal/erp/erpservice.ts`. The sign-in handler first uses the
 normal generated `ERPService.Login` binding and falls back to Wails v3's
 name-based bridge (`myerp/internal/erp.ERPService.Login`) if an older/incomplete generated
 binding module does not expose `Login`.
@@ -91,7 +91,7 @@ binding module does not expose `Login`.
 If you update Go service methods, regenerate bindings from the project root:
 
 ```bash
-wails3 generate bindings
+wails3 generate bindings -ts
 wails3 dev -config ./build/config.yml -port 9245
 ```
 
